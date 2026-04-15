@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Talks — Iluminado S. Canoy III</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+        /* ── RESET ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* ── FLOAT HOME ── */
+        .float-home {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 3px solid rgba(255,255,255,0.5);
+            transition: transform 0.2s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+        .float-home img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+        .float-home:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+
+        /* ── TEACHER TALKS SECTION ── */
+        .tt-section {
+            background: #111;
+            min-height: 100vh;
+            padding: 72px 60px 80px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* diagonal stripe texture */
+        .tt-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                135deg,
+                transparent,
+                transparent 18px,
+                rgba(255,255,255,0.025) 18px,
+                rgba(255,255,255,0.025) 20px
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* purple glow blob top-right */
+        .tt-section::after {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── INNER LAYOUT ── */
+        .tt-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* ── LEFT COLUMN ── */
+      
+
+        .tt-eyebrow {
+            font-family: 'Lora', serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .tt-headline {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(52px, 8vw, 80px);
+            line-height: 0.93;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .tt-headline .accent { color: #a855f7; }
+
+        .tt-divider {
+            width: 56px;
+            height: 3px;
+            background: #7c3aed;
+            border-radius: 2px;
+            margin: 20px 0 26px;
+        }
+
+        .tt-body {
+            font-family: 'Lora', serif;
+            font-size: 0.94rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.6);
+            max-width: 560px;
+            margin-bottom: 36px;
+        }
+
+        .tt-body p { margin-bottom: 14px; }
+        .tt-body p:last-child { margin-bottom: 0; }
+
+        /* ── STATS ROW ── */
+        .tt-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 10px;
+        }
+
+        .tt-stat-num {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 36px;
+            color: #fff;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .tt-stat-num span { color: #a855f7; }
+
+        .tt-stat-label {
+            font-family: 'Lora', serif;
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            color: rgba(255,255,255,0.35);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* ── RIGHT COLUMN — CERTIFICATE ── */
+     
+        .cert-label {
+            font-family: 'Lora', serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: rgba(168,85,247,0.7);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .cert-frame {
+            border: 1.5px dashed rgba(168,85,247,0.45);
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.03);
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* diagonal overlay inside frame */
+        .cert-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                135deg,
+                transparent,
+                transparent 14px,
+                rgba(168,85,247,0.04) 14px,
+                rgba(168,85,247,0.04) 16px
+            );
+            pointer-events: none;
+        }
+
+        /* ── REAL CERTIFICATE IMAGE ── */
+        .cert-frame img.cert-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── PLACEHOLDER (shown when no image) ── */
+        .cert-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 40px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cert-icon {
+            width: 54px;
+            height: 54px;
+            background: rgba(124,58,237,0.18);
+            border: 1.5px solid rgba(168,85,247,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cert-icon svg {
+            width: 24px; height: 24px;
+            stroke: #a855f7; fill: none; stroke-width: 1.8;
+            stroke-linecap: round; stroke-linejoin: round;
+        }
+
+        .cert-placeholder-text {
+            font-family: 'Lora', serif;
+            font-size: 12px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(168,85,247,0.65);
+            text-align: center;
+        }
+
+        .cert-placeholder-sub {
+            font-family: 'Lora', serif;
+            font-size: 11px;
+            color: rgba(255,255,255,0.25);
+            text-align: center;
+        }
+
+        /* ── CAPTION BELOW CERT ── */
+        .cert-caption {
+            font-family: 'Lora', serif;
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        /* ── FOOTER STYLES (same as your existing) ── */
+        .footer {
+            background: #1a1a1a;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-family: 'Lora', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .footer-logo img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .footer-socials { display: flex; gap: 16px; align-items: center; }
+
+        .footer-icon {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s, transform 0.2s, border-color 0.3s;
+            overflow: hidden;
+        }
+
+        .footer-icon img { width: 22px; height: 22px; object-fit: contain; }
+        .footer-icon.fb:hover { background: rgba(24,119,242,0.2); border-color: rgba(24,119,242,0.5); transform: translateY(-3px); }
+        .footer-icon.ig:hover { background: rgba(228,64,95,0.2); border-color: rgba(228,64,95,0.5); transform: translateY(-3px); }
+        .footer-icon.gm:hover { background: rgba(234,67,53,0.2); border-color: rgba(234,67,53,0.5); transform: translateY(-3px); }
+
+        .footer-copy {
+            font-family: 'Lora', serif;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* =========================
+   RESPONSIVE - TEACHER TALKS
+========================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+
+    .tt-section {
+        padding: 60px 40px;
+    }
+
+    .tt-inner {
+        grid-template-columns: 1fr 350px;
+        gap: 40px;
+    }
+
+    .tt-body {
+        font-size: 0.9rem;
+    }
+
+    .tt-headline {
+        font-size: clamp(40px, 7vw, 60px);
+    }
+
+    .cert-frame {
+        min-height: 250px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    /* STACK LAYOUT */
+    .tt-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .tt-section {
+        padding: 40px 20px;
+    }
+
+    .tt-left {
+        text-align: center;
+    }
+
+    .tt-body {
+        margin: 0 auto 30px;
+        text-align: justify;
+    }
+
+    .tt-divider {
+        margin: 20px auto;
+    }
+
+    /* HEADLINE */
+    .tt-headline {
+        font-size: clamp(32px, 8vw, 44px);
+        line-height: 1;
+    }
+
+    /* STATS STACK */
+    .tt-stats {
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    /* CERT */
+    .tt-right {
+        text-align: center;
+    }
+
+    .cert-frame {
+        min-height: 200px;
+    }
+
+    .cert-caption {
+        font-size: 10px;
+    }
+
+    /* FLOAT BUTTON */
+    .float-home {
+        width: 48px;
+        height: 48px;
+        bottom: 20px;
+        right: 20px;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 30px 15px;
+    }
+
+    .footer-logo span {
+        font-size: 0.85rem;
+    }
+
+    .footer-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .footer-icon img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+
+    .tt-headline {
+        font-size: 28px;
+    }
+
+    .tt-body {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .tt-stat-num {
+        font-size: 28px;
+    }
+
+    .tt-stat-label {
+        font-size: 9px;
+    }
+
+    .cert-frame {
+        min-height: 180px;
+    }
+
+    .float-home {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+       
+    </style>
+</head>
+<body>
+
+
+
+<!-- FLOATING HOME -->
+<a href="index.html" class="float-home">
+    <img src="images/homeicon.png" alt="Home">
+</a>
+
+<!-- NAVBAR (your existing navbar via style.css) -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="profile.html">
+            <img src="images/pic.jpg" alt="Profile">
+        </a>
+        <span>ILUMINADO S. CANOY III</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="journal.html">Journal</a></li>
+        <li><a href="ptl.html">PTL</a></li>
+        <li><a href="threers.html">3R's</a></li>
+        <li><a href="teachers.html" class="active">Teacher Talks</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>TEACHER TALKS</h1>
+        <div class="line"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TEACHER TALKS MAIN SECTION
+══════════════════════════════════════════ -->
+<section class="tt-section">
+    <div class="tt-inner">
+
+        <!-- LEFT: TEXT -->
+        <div class="tt-left">
+            <p class="tt-eyebrow">Seminar Experience</p>
+
+            <h2 class="tt-headline">
+                TEACHER<br>
+                TALKS <span class="accent">REFLECTION</span>
+            </h2>
+
+            <div class="tt-divider"></div>
+
+            <div class="tt-body">
+                <p>This was my first time attending a Teacher Talks seminar, and it was truly a great experience for me. As an IT graduate without an education background, attending this kind of event gave me new ideas and a better understanding of how the field of education works.</p>
+                <p>I learned different teaching strategies, approaches, and insights from experienced educators, which I can apply in my own class. It helped me realize that teaching is a continuous learning process, and there are many ways to improve as an educator.</p>
+                <p>I am very thankful to PWC of Davao for giving me the opportunity to attend this seminar. This certificate serves as proof of my participation and my willingness to grow professionally as a teacher.</p>
+                <p>Overall, this experience inspired me to become more effective and passionate in teaching.</p>
+            </div>
+
+            <div class="tt-stats">
+                <div>
+                    <div class="tt-stat-num">1<span>ST</span></div>
+                    <div class="tt-stat-label">Seminar</div>
+                </div>
+                <div>
+                    <div class="tt-stat-num">PWC<span>.</span></div>
+                    <div class="tt-stat-label">Davao</div>
+                </div>
+                <div>
+                    <div class="tt-stat-num">2026<span>.</span></div>
+                    <div class="tt-stat-label">Year</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: CERTIFICATE -->
+        <div class="tt-right">
+            <p class="cert-label">Certificate of Participation</p>
+
+            <div class="cert-frame">
+                 <img src="images/cert.jpg"
+             alt="Certificate of Participation"
+             class="cert-img">
+
+
+                
+
+            </div>
+
+            <p class="cert-caption">PWC of Davao &mdash; Teacher Talks Seminar</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+           <a href="profile.html">
+            <img src="images/pic.jpg" alt="Profile">
+        </a>
+            <span>ILUMINADO S. CANOY III</span>
+        </div>
+
+        <div class="footer-socials">
+            <a href="https://www.facebook.com/zack.canoy" target="_blank" rel="noopener noreferrer" class="footer-icon fb">
+                <img src="images/fblogo.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/thirdy_canoy/" target="_blank" rel="noopener noreferrer" class="footer-icon ig">
+                <img src="images/instalogo.png" alt="Instagram">
+            </a>
+            <a href="https://gmail.com/" target="_blank" rel="noopener noreferrer" class="footer-icon gm">
+                <img src="images/gmailogo.png" alt="Gmail">
+            </a>
+        </div>
+
+        <p class="footer-copy">&copy; 2026 Iluminado S. Canoy III. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+function closeModal(e) {
+    if (!e || e.target === document.getElementById('modalOverlay')) {
+        document.getElementById('modalOverlay').classList.remove('active');
+    }
+}
+</script>
+
+</body>
+</html>

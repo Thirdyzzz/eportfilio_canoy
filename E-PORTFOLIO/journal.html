@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+    .journal-section {
+        padding: 60px 20px;
+        background-color: #f9f7f4;
+    }
+
+    .journal-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+    }
+
+    .journal-entry {
+        display: flex;
+        align-items: flex-start;
+        gap: 50px;
+    }
+
+    .journal-entry img {
+        width: 380px;
+        height: 260px;
+        object-fit: cover;
+        flex-shrink: 0;
+        border-radius: 2px;
+        transition: transform 0.3s ease;
+    }
+
+    .journal-entry:hover img {
+        transform: scale(1.02);
+    }
+
+    .journal-entry-text {
+        flex: 1;
+        padding-top: 10px;
+    }
+
+    .journal-entry-text h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        font-style: italic;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0 0 12px 0;
+    }
+
+    .journal-entry-text .subtitle {
+        font-family: 'Lora', serif;
+        font-size: 0.95rem;
+        color: #2c2c2c;
+        margin-bottom: 0;
+    }
+
+    .details {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease, opacity 0.4s ease;
+        opacity: 0;
+    }
+
+    .journal-entry:hover .details {
+        max-height: 400px;
+        opacity: 1;
+    }
+
+    .details li {
+        font-family: 'Lora', serif;
+        font-size: 1rem;
+        color: #333;
+        padding: 8px 0 8px 20px;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        line-height: 1.6;
+    }
+
+    .details li::before {
+        content: "▪";
+        position: absolute;
+        left: 0;
+        color: red;
+        font-size: 0.8rem;
+        top: 10px;
+    }
+
+    .journal-entry.expanded .details {
+        max-height: 400px;
+        opacity: 1;
+    }
+
+    .float-home {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 9999;
+        border-radius: 50%;
+        width: 55px;
+        height: 55px;
+        display: block;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        border: 3px solid rgba(255, 255, 255, 0.5);
+        transition: transform 0.2s, box-shadow 0.3s;
+        overflow: hidden;
+    }
+
+    .float-home img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 50%;
+    }
+
+    .float-home:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+
+    /* =========================
+   RESPONSIVE - JOURNAL
+========================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+
+    .journal-entry {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+    }
+
+    .journal-entry img {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .journal-entry-text {
+        padding-top: 0;
+    }
+
+    .journal-entry-text h2 {
+        font-size: 1.4rem;
+    }
+
+    .details li {
+        text-align: left;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    .journal-section {
+        padding: 40px 15px;
+    }
+
+    .journal-container {
+        gap: 35px;
+    }
+
+    .journal-entry {
+        gap: 20px;
+    }
+
+    .journal-entry img {
+        width: 100%;
+        height: auto;
+    }
+
+    .journal-entry-text h2 {
+        font-size: 1.2rem;
+    }
+
+    .journal-entry-text .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .details li {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    /* FLOAT BUTTON */
+    .float-home {
+        width: 48px;
+        height: 48px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+
+    .journal-entry-text h2 {
+        font-size: 1rem;
+    }
+
+    .journal-entry-text .subtitle {
+        font-size: 0.8rem;
+    }
+
+    .details li {
+        font-size: 0.9rem;
+    }
+
+    .float-home {
+        width: 42px;
+        height: 42px;
+    }
+}
+    
+    </style>
+</head>
+<body>
+
+<a href="index.html" class="float-home">
+    <img src="images/homeicon.png" alt="Home">
+</a>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="profile.html">
+            <img src="images/pic.jpg" alt="Profile">
+        </a>
+        <span>ILUMINADO S. CANOY III</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+<li><a href="journal.html" class="active">Journal</a></li>
+<li><a href="ptl.html">PTL</a></li>
+<li><a href="threers.html">3R's</a></li>
+<li><a href="teachers.html">Teacher Talks</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero journal-hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>JOURNAL</h1>
+        <div class="line"></div>
+    </div>
+</section>
+
+<!-- JOURNAL ENTRIES -->
+<section class="journal-section">
+    <div class="journal-container">
+
+       <div class="journal-entry">
+    <img src="images/image1.jpg" alt="Journal Image">
+    <div class="journal-entry-text">
+        <h2>Adjusting as an IT Graduate in Teaching</h2>
+        <p class="subtitle"><strong>Months 1–4: Learning the Basics</strong></p>
+        <ul class="details">
+            <li>Faced challenges as a non-education graduate entering teaching</li>
+            <li>Applied IT knowledge but struggled with teaching delivery</li>
+            <li>Focused on lesson planning and classroom management</li>
+            <li>Had difficulty simplifying technical topics for students</li>
+            <li>Worked on time management and student engagement</li>
+            <li>Gradually improved communication and confidence</li>
+            <li>Realized teaching requires patience, creativity, and understanding</li>
+        </ul>
+    </div>
+</div>
+
+<div class="journal-entry">
+    <img src="images/journey2.jpg" alt="Journal Image">
+    <div class="journal-entry-text">
+        <h2>Improving Through Engaging Strategies</h2>
+        <p class="subtitle"><strong>Months 4–5: Interactive Learning</strong></p>
+        <ul class="details">
+            <li>Became more comfortable and confident in teaching</li>
+            <li>Introduced hands-on computer activities</li>
+            <li>Used group work and collaboration strategies</li>
+            <li>Assigned simple IT-based projects</li>
+            <li>Encouraged class discussions and participation</li>
+            <li>Observed increased student engagement and interest</li>
+            <li>Learned that interactive lessons improve understanding</li>
+        </ul>
+    </div>
+</div>
+
+<div class="journal-entry">
+    <img src="images/journey3.jpg" alt="Journal Image">
+    <div class="journal-entry-text">
+        <h2>A Year of Growth and Purpose</h2>
+        <p class="subtitle"><strong>All Year Reflection</strong></p>
+        <ul class="details">
+            <li>Teaching became a meaningful and rewarding experience</li>
+            <li>Developed strong communication and teaching skills</li>
+            <li>Became more patient and understanding with students</li>
+            <li>Learned to handle different learning styles and behaviors</li>
+            <li>Gained confidence despite not having an education degree</li>
+            <li>Grateful to be part of the students’ learning journey</li>
+            <li>Recognized teaching as a fulfilling profession</li>
+            <li>Motivated to continue improving as an educator</li>
+        </ul>
+    </div>
+</div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <a href="profile.html">
+            <img src="images/pic.jpg" alt="Profile">
+        </a>
+            <span>ILUMINADO S. CANOY III</span>
+        </div>
+
+        <div class="footer-socials">
+            <a href="https://www.facebook.com/zack.canoy"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="footer-icon fb">
+                <img src="images/fblogo.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/thirdy_canoy/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="footer-icon ig">
+                <img src="images/instalogo.png" alt="Instagram">
+            </a>
+            <a href="https://gmail.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="footer-icon gm">
+                <img src="images/gmailogo.png" alt="Gmail">
+            </a>
+        </div>
+
+        <p class="footer-copy">&copy; 2026 Iluminado S. Canoy III. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
